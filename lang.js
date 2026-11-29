@@ -228,7 +228,7 @@ var JPEMU_I18N = {
   th:"ดาวน์โหลดคอร์ แล้วดับเบิลคลิกที่เกม (หรือกด Enter)"},
 "Read the guides: renaming ROMs with a DAT, and using the Japanese DATs": {
   zs:"查看指南（英文）：用 DAT 整理 ROM 名称，以及日语 DAT 的用法",
-  zt:"查看指南（英文）：用 DAT 整理 ROM 名稱，以及日文 DAT 的用法",
+  zt:"查看指南：用 DAT 整理 ROM 名稱，以及日文 DAT 的用法",
   ko:"가이드 보기(영어): DAT로 ROM 이름 정리하기, 일본어 DAT 사용법",
   fr:"Lire les guides (en anglais) : renommer des ROM avec un DAT, et utiliser les DAT japonais",
   it:"Leggi le guide (in inglese): rinominare le ROM con un DAT e usare i DAT giapponesi",

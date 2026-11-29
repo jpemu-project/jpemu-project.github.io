@@ -597,8 +597,8 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
     app.dataset.lang=l; document.documentElement.lang=l; sel.value=l;
     var k=SHORT[l]||l;
     EN.forEach(function(s){s.innerHTML=(l==='ja'||l==='en')?s.dataset.src:tr(s.dataset.src,k)});
-    // the guides exist in Japanese and English only; every other language is sent to the English ones
-    document.querySelectorAll('.guide-a').forEach(function(a){a.setAttribute('href',l==='ja'?'guide/':'en/guide/')});
+    // the guides exist in Japanese, Traditional Chinese and English; every other language is sent to the English ones
+    document.querySelectorAll('.guide-a').forEach(function(a){a.setAttribute('href',l==='ja'?'guide/':(l==='zh-Hant'?'zh-hant/guide/':'en/guide/'))});
     document.querySelectorAll('.rel-a').forEach(function(a){a.setAttribute('href',l==='ja'?'releases/':'en/releases/')});
     try{localStorage.setItem('lang',l)}catch(e){}
   }
