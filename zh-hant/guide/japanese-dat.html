@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日文標題 DAT 的使用方法（紅白機・超級任天堂等）｜JPEmu Renamer</title>
+<meta name="description" content="免費提供日本發售遊戲的日文標題、發售日、價格、類型的 DAT 檔。教你把 ROM 檔名整理成日文正式標題。OfflineList 格式，搭配 JPEmu Renamer 使用。">
+<link rel="canonical" href="https://jpemu-project.github.io/zh-hant/guide/japanese-dat.html">
+<link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/guide/japanese-dat.html">
+<link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/guide/japanese-dat.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://jpemu-project.github.io/zh-hant/guide/japanese-dat.html">
+<link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/guide/japanese-dat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JPEmu Renamer">
+<meta property="og:title" content="日文標題 DAT 的使用方法">
+<meta property="og:description" content="免費提供日本發售遊戲的日文標題、發售日、價格、類型的 DAT 檔。">
+<meta property="og:url" content="https://jpemu-project.github.io/zh-hant/guide/japanese-dat.html">
+<meta property="og:image" content="https://jpemu-project.github.io/img/main.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/app-icon-256.png">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e24be121c1d54c88b2a93acdfb88f5db"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="/guide/guide.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/">JPEmu<small>RENAMER</small></a>
+  <nav>
+    <a href="/zh-hant/guide/">指南</a>
+    <a class="hide-s" href="/en/guide/japanese-dat.html" hreflang="en" lang="en">English</a>
+    <a class="dl" href="/#download">下載</a>
+  </nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/">首頁</a> ／ <a href="/zh-hant/guide/">指南</a></p>
+  <p class="eyebrow">GUIDE</p>
+  <h1>日文標題 DAT 的使用方法</h1>
+  <p class="lead">我們免費提供日本發售遊戲的 DAT 檔，內含日文標題、發售日、價格與類型。想把 ROM 的檔名整理成日文正式標題時，就可以使用。</p>
+
+  <h2>這是什麼樣的 DAT</h2>
+  <ul>
+    <li>這是 <strong>OfflineList 格式</strong>的 DAT，可用於 JPEmu Renamer 與 OfflineList。</li>
+    <li>標題優先採用<strong>廠商官方網站的寫法</strong>。官方網站沒有的，則參考日文版維基百科的「遊戲標題一覽」。</li>
+    <li>Windows 不能用在檔名的符號（<code>\ / : * ? " &lt; &gt; |</code>），會換成外觀相近的全形符號。</li>
+    <li>不含 ROM 與 BIOS，只是名稱的清單。</li>
+  </ul>
+
+  <h2>支援的主機</h2>
+  <p>Famicom（紅白機）、Famicom Disk System、Super Famicom（超級任天堂）、Game Boy、Game Boy Color、Game Boy Advance、Virtual Boy、Nintendo 64、Nintendo 3DS、SG-1000、Master System、Mega Drive、Super 32X、Game Gear、Mega-CD、Sega Saturn、PC Engine（含 SuperGrafx 與 CD-ROM²）、Neo Geo、Neo Geo Pocket、Neo Geo Pocket Color、WonderSwan、WonderSwan Color。</p>
+  <p>主機會陸續增加。最新的主機清單與遊戲數量，請看 ZIP 裡的 <code>README.txt</code>。</p>
+
+  <h2>使用方法</h2>
+  <ol class="steps">
+    <li><div><strong>下載 DAT</strong><span>到首頁的<a href="/#download">下載區</a>，下載日文標題 DAT 的 ZIP 檔並解壓縮。</span></div></li>
+    <li><div><strong>挑出你的主機對應的檔案</strong><span>檔名的格式是 <code>JP_英文主機名稱.xml</code>（例如 <code>JP_Super Famicom.xml</code> 是超級任天堂用）。每台主機各有一個檔案。</span></div></li>
+    <li><div><strong>在主機設定中指定 DAT</strong><span>開啟 JPEmu Renamer 的「主機設定」，把該主機的 DAT 指定給「DAT 檔」。一併指定 ROM 資料夾後，會自動開始比對。</span></div></li>
+    <li><div><strong>重新命名</strong><span>在「重新命名」分頁確認「目前檔名」與「→ DAT 中的名稱」，再按「重新命名」。詳細步驟請看<a href="/zh-hant/guide/rename-roms-with-dat.html">用 DAT 檔把 ROM 檔名改成正確名稱</a>。</span></div></li>
+  </ol>
+
+  <h2>請先知道這些</h2>
+  <ul>
+    <li><strong>對象是日本發售的遊戲。</strong>海外版的 ROM 不在 DAT 裡，會顯示為「不在 DAT 中」。</li>
+    <li><strong>檔名會變成日文。</strong>Windows 檔案總管可以正常處理。如果想保留原本的檔名，可以在「主機設定」中開啟「只顯示 DAT 名稱」，檔名維持不變，只有應用程式的清單會顯示日文標題。</li>
+    <li><strong>改錯了也能還原。</strong>重新命名之後，用「復原」就能把整批還原。</li>
+    <li><strong>ROM 請使用你自己備份的。</strong></li>
+  </ul>
+  <p class="note">如果發現 DAT 的內容有誤，請到 <a href="https://github.com/jpemu-project/JPEmu-Renamer/issues">GitHub</a> 告訴我們。</p>
+
+  <section class="cta">
+    <h2>下載日文標題 DAT</h2>
+    <p>免費。搭配 JPEmu Renamer，就能把 ROM 的檔名一次整理成日文標題。</p>
+    <a class="btn fill" href="/#download">前往下載區</a>
+    <a class="btn" href="/zh-hant/guide/rename-roms-with-dat.html">重新命名的步驟</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fname">JPEmu Project</div>
+  <div><a href="/">首頁</a> ／ <a href="/zh-hant/guide/">指南</a> ／ <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> ／ <a href="/en/guide/japanese-dat.html" hreflang="en" lang="en">English</a> ／ <a href="/guide/japanese-dat.html" hreflang="ja" lang="ja">日本語</a></div>
+  <div>本網站不提供 ROM 與 BIOS 檔案。遊戲名稱與商標歸各權利人所有。</div>
+  <div>本站以不識別個人身分的方式統計訪問量（Cloudflare Web Analytics，不使用 Cookie）。</div>
+  <div>© 2026 JPEmu Project</div>
+</footer>
+</body>
+</html>

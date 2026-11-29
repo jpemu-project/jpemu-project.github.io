@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/guide/rename-roms-with-dat.html">
 <link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
 <link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="JPEmu Renamer">
 <meta property="og:title" content="How to Rename ROMs Correctly with a DAT File (CRC32 Matching)">
@@ -49,7 +50,7 @@
   <ul>
     <li><strong>JPEmu Renamer</strong> (free, Windows 10 / 11 64-bit, no installation). <a href="/#download">Download it here</a></li>
     <li><strong>ROMs</strong> that you dumped yourself</li>
-    <li>A <strong>DAT file</strong> for each system (OfflineList-format XML). Older Shift-JIS DATs are supported too. DATs with Japanese titles for games released in Japan are <a href="/en/guide/japanese-dat.html">available for free here</a></li>
+    <li>A <strong>DAT file</strong> for each system (OfflineList-format XML, or clrmamepro format such as No-Intro, in XML or text). A DAT can stay inside its ZIP. Older Shift-JIS DATs are supported too. DATs with Japanese titles for games released in Japan are <a href="/en/guide/japanese-dat.html">available for free here</a></li>
   </ul>
   <p class="note">No ROM or BIOS files are distributed on this site.</p>
 
@@ -89,7 +90,7 @@
   <table>
     <tr><th>Problem</th><th>What to check</th></tr>
     <tr><td>Zero matches</td><td>Check that the DAT is for the same system as the ROMs. Changing "Header handling" to "Include" or "Exclude" can make them match (for example iNES headers on Famicom / NES ROMs).</td></tr>
-    <tr><td>The DAT cannot be read</td><td>Check that it is an OfflineList-format (XML) DAT.</td></tr>
+    <tr><td>The DAT cannot be read</td><td>Check that it is an OfflineList (XML) or clrmamepro-format (such as No-Intro) DAT.</td></tr>
     <tr><td>"Duplicate"</td><td>You have two or more ROMs for the same title. Move one of them to another folder.</td></tr>
     <tr><td>Skipped with "(exists)"</td><td>A file with the new name already exists. Decide which one to keep, then tidy up by hand.</td></tr>
   </table>
@@ -104,7 +105,7 @@
 
 <footer>
   <div class="fname">JPEmu Project</div>
-  <div><a href="/">Home</a> / <a href="/en/guide/">Guide</a> / <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> / <a href="/guide/rename-roms-with-dat.html" hreflang="ja" lang="ja">日本語</a></div>
+  <div><a href="/">Home</a> / <a href="/en/guide/">Guide</a> / <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> / <a href="/guide/rename-roms-with-dat.html" hreflang="ja" lang="ja">日本語</a> / <a href="/zh-hant/guide/rename-roms-with-dat.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
   <div>No ROM or BIOS files are distributed here. Game titles and trademarks belong to their owners.</div>
   <div>This site counts visits in a way that does not identify individuals (Cloudflare Web Analytics, no cookies).</div>
   <div>© 2026 JPEmu Project</div>

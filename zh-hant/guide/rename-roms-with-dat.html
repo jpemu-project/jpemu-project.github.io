@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>用 DAT 檔把 ROM 檔名改成正確名稱（CRC32 比對）｜JPEmu Renamer</title>
+<meta name="description" content="檔名亂七八糟的 ROM，依內容（CRC32）與 DAT 檔比對，一次改成正確的遊戲標題。免費 Windows 軟體 JPEmu Renamer 的使用教學。改名前可先確認，也能用「復原」還原。">
+<link rel="canonical" href="https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JPEmu Renamer">
+<meta property="og:title" content="用 DAT 檔把 ROM 檔名改成正確名稱（CRC32 比對）">
+<meta property="og:description" content="檔名亂七八糟的 ROM，依內容（CRC32）與 DAT 檔比對，一次改成正確的遊戲標題。">
+<meta property="og:url" content="https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html">
+<meta property="og:image" content="https://jpemu-project.github.io/img/rename.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/app-icon-256.png">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e24be121c1d54c88b2a93acdfb88f5db"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="/guide/guide.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/">JPEmu<small>RENAMER</small></a>
+  <nav>
+    <a href="/zh-hant/guide/">指南</a>
+    <a class="hide-s" href="/en/guide/rename-roms-with-dat.html" hreflang="en" lang="en">English</a>
+    <a class="dl" href="/#download">下載</a>
+  </nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/">首頁</a> ／ <a href="/zh-hant/guide/">指南</a></p>
+  <p class="eyebrow">GUIDE</p>
+  <h1>用 DAT 檔把 ROM 檔名改成正確名稱</h1>
+  <p class="lead">檔名亂七八糟的 ROM，依內容（CRC32）與 DAT 檔比對，一次改成正確的遊戲標題。執行前可以先在清單上確認，執行後也能用「復原」還原。</p>
+
+  <h2>DAT 與 CRC32 是什麼</h2>
+  <p><strong>DAT</strong> 是把遊戲標題和 <strong>CRC32</strong> 排成一覽表的檔案（XML 等格式）。<strong>CRC32</strong> 是依檔案內容算出來的「指紋」。</p>
+  <p>JPEmu Renamer 會算出每個 ROM 的 CRC32，再和 DAT 裡的 CRC32 比對。不管現在的檔名多亂，<strong>只要內容相同，就能判斷出正確的標題</strong>。只有比對相符的檔案，才會被改成 DAT 上的名稱。</p>
+
+  <h2>需要準備的東西</h2>
+  <ul>
+    <li><strong>JPEmu Renamer</strong>（免費・Windows 10 / 11 64 位元・免安裝）。<a href="/#download">在這裡下載</a></li>
+    <li>你自己備份（dump）的 <strong>ROM</strong></li>
+    <li>每台主機各一個 <strong>DAT 檔</strong>：OfflineList 格式（XML），或 No-Intro 等 clrmamepro 格式（XML・文字）。DAT 放在 ZIP 裡也能直接讀取，也支援舊的 Shift-JIS DAT。日本發售遊戲的日文標題 DAT，可以<a href="/zh-hant/guide/japanese-dat.html">在這裡免費取得</a></li>
+  </ul>
+  <p class="note">本網站不提供 ROM 與 BIOS 檔案。</p>
+
+  <h2>步驟</h2>
+  <ol class="steps">
+    <li><div><strong>新增主機</strong><span>按左下角的「+ 新增主機」。如果用「從範本選擇」挑一台主機，副檔名、圖示、顏色與內建核心都會自動帶入。</span></div></li>
+    <li><div><strong>指定 DAT 檔與 ROM 資料夾</strong><span>在「主機設定」中指定 DAT 檔、ROM 資料夾（有多個時用 <code>;</code> 分隔）與要讀取的副檔名（例如 <code>.nes;.zip</code>）。設定完成後，會自動開始讀取與比對。第二次之後會略過沒有變更的檔案，所以很快。</span></div></li>
+    <li><div><strong>在「重新命名」分頁確認結果</strong><span>切換到上方的「重新命名」分頁。「目前檔名」與「→ DAT 中的名稱」會並排顯示。</span></div></li>
+    <li><div><strong>執行重新命名</strong><span>先看「需重新命名」的列，不想改的列請取消勾選。右側會顯示所選列的「變更前」與「變更後」，確認後按下方的「重新命名」，再在確認視窗按「是」。</span></div></li>
+    <li><div><strong>改錯了就復原</strong><span>按「重新命名」分頁下方的「復原」，可以把最近一次的執行整批還原。再按一次，會還原再前一次（最多到最近 50 次）。</span></div></li>
+  </ol>
+
+  <figure>
+    <a href="/img/rename.jpg" target="_blank" rel="noopener"><img src="/img/rename.jpg" width="1280" height="800" loading="lazy" alt="JPEmu Renamer 的重新命名畫面，並排顯示變更前與變更後的檔名"></a>
+    <figcaption>重新命名畫面。可以先確認變更前與變更後，再執行。</figcaption>
+  </figure>
+
+  <h2>「狀態」怎麼看</h2>
+  <table>
+    <tr><th>狀態</th><th>意義</th><th>是否重新命名</th></tr>
+    <tr><td>正確</td><td>CRC32 相符，名稱也和 DAT 一樣</td><td>不需要</td></tr>
+    <tr><td>需重新命名</td><td>CRC32 相符，但名稱和 DAT 不同</td><td>是</td></tr>
+    <tr><td>重複</td><td>同一個標題已有檔案</td><td>否</td></tr>
+    <tr><td>不在 DAT 中</td><td>DAT 中沒有這個 CRC32</td><td>否</td></tr>
+    <tr><td>未擁有</td><td>DAT 中有，但你沒有這個檔案</td><td>―</td></tr>
+  </table>
+  <p>「重複」與「不在 DAT 中」的檔案，可以移到你指定的資料夾，方便整理。把清單篩選成「未擁有」，就能看到你還沒有的遊戲。</p>
+
+  <h2>實用小知識</h2>
+  <ul>
+    <li><strong>ZIP 內的 ROM 名稱也能一起改。</strong>開啟「設定」→「同時重新命名 ZIP 內的 ROM」後，每個 ZIP 內的 ROM 會跟著 ZIP 檔一起改成 DAT 上的名稱。</li>
+    <li><strong>Windows 不允許的字元會自動替換。</strong><code>\ / : * ? " &lt; &gt; |</code> 會被換成外觀相近的全形字元。</li>
+    <li><strong>不想改檔名的時候。</strong>像街機這類改了檔名就無法在模擬器執行的主機，可以使用「只顯示 DAT 名稱」。在「主機設定」中開啟後，檔名維持原樣，只有清單上顯示 DAT 的名稱。</li>
+  </ul>
+
+  <h2>遇到問題時</h2>
+  <table>
+    <tr><th>問題</th><th>檢查事項</th></tr>
+    <tr><td>完全沒有相符</td><td>確認 DAT 和 ROM 是同一台主機的。把「檔頭處理」改成「包含檔頭」或「排除檔頭」，可能就會相符（例如 FC 的 iNES 檔頭）。</td></tr>
+    <tr><td>無法讀取 DAT 檔</td><td>確認是 OfflineList / No-Intro 的 DAT。</td></tr>
+    <tr><td>顯示「重複」</td><td>你有兩個以上同一標題的 ROM。請把其中一個移到其他資料夾。</td></tr>
+    <tr><td>顯示「（已存在）」並略過</td><td>新名稱的檔案已經存在。決定要保留哪一個後，再手動整理。</td></tr>
+  </table>
+
+  <section class="cta">
+    <h2>試試看 JPEmu Renamer</h2>
+    <p>免費、免安裝。整個資料夾放進隨身碟，就能帶著走。</p>
+    <a class="btn fill" href="/#download">下載</a>
+    <a class="btn" href="/zh-hant/guide/japanese-dat.html">日文標題 DAT 的用法</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fname">JPEmu Project</div>
+  <div><a href="/">首頁</a> ／ <a href="/zh-hant/guide/">指南</a> ／ <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> ／ <a href="/en/guide/rename-roms-with-dat.html" hreflang="en" lang="en">English</a> ／ <a href="/guide/rename-roms-with-dat.html" hreflang="ja" lang="ja">日本語</a></div>
+  <div>本網站不提供 ROM 與 BIOS 檔案。遊戲名稱與商標歸各權利人所有。</div>
+  <div>本站以不識別個人身分的方式統計訪問量（Cloudflare Web Analytics，不使用 Cookie）。</div>
+  <div>© 2026 JPEmu Project</div>
+</footer>
+</body>
+</html>

@@ -10,6 +10,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:2;letter-spacing:.04em}
 html[lang="en"] body{letter-spacing:.01em;line-height:1.9;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+html[lang="zh-Hant"] body{letter-spacing:.02em;line-height:1.95;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI",sans-serif}
+html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 a{color:var(--copper-dark)}
 a:hover{color:var(--copper)}
 :focus-visible{outline:1px solid var(--copper);outline-offset:4px}
@@ -36,6 +38,8 @@ html[lang="ja"] h1{font-weight:500;letter-spacing:.06em;font-size:clamp(26px,4.4
 .lead{margin:22px 0 0;color:var(--sub)}
 h2{margin:72px 0 0;padding-top:28px;border-top:1px solid var(--line);font:300 clamp(24px,3.4vw,30px)/1.4 var(--f-serif);letter-spacing:.1em}
 html[lang="ja"] h2{font-weight:500;font-family:var(--f-body);letter-spacing:.06em;font-size:clamp(20px,3vw,24px)}
+html[lang="zh-Hant"] h1{font-weight:500;letter-spacing:.04em;font-size:clamp(26px,4.4vw,38px)}
+html[lang="zh-Hant"] h2{font-weight:500;letter-spacing:.04em;font-size:clamp(20px,3vw,24px)}
 h2 + p, h2 + ul{margin-top:18px}
 p{margin:16px 0 0}
 ul{margin:16px 0 0;padding-left:1.4em}

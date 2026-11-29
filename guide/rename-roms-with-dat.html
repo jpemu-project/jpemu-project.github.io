@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/guide/rename-roms-with-dat.html">
 <link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
 <link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/guide/rename-roms-with-dat.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="JPEmu Renamer">
 <meta property="og:title" content="DATでROMのファイル名を正しく整える方法（CRC32照合）">
@@ -49,7 +50,7 @@
   <ul>
     <li><strong>JPEmu Renamer</strong>（無料・Windows 10 / 11 64bit・インストール不要）。<a href="/#download">ダウンロードはこちら</a></li>
     <li>ご自身で吸い出した<strong>ROM</strong></li>
-    <li>機種ごとの<strong>DATファイル</strong>（OfflineList形式のXML）。古いShift-JISのDATにも対応しています。日本で発売されたゲームの日本語DATは、<a href="/guide/japanese-dat.html">こちらで無料配布</a>しています</li>
+    <li>機種ごとの<strong>DATファイル</strong>（OfflineList形式のXML、または No-Intro などの clrmamepro 形式のXML・テキスト）。ZIPに入ったままでも読めます。古いShift-JISのDATにも対応しています。日本で発売されたゲームの日本語DATは、<a href="/guide/japanese-dat.html">こちらで無料配布</a>しています</li>
   </ul>
   <p class="note">このサイトでは、ROMファイルやBIOSは配布していません。</p>
 
@@ -89,7 +90,7 @@
   <table>
     <tr><th>症状</th><th>確認すること</th></tr>
     <tr><td>照合が0件になる</td><td>DATの機種が、ROMと合っているか確認してください。「ヘッダーの扱い」を「ヘッダー込み」または「ヘッダー除外」に変えると、一致することがあります（ファミコンのiNESヘッダーなど）。</td></tr>
-    <tr><td>DATを読み込めない</td><td>OfflineList形式（XML）のDATか確認してください。</td></tr>
+    <tr><td>DATを読み込めない</td><td>OfflineList形式（XML）か、No-Intro などの clrmamepro 形式のDATか確認してください。</td></tr>
     <tr><td>「重複」になる</td><td>同じタイトルのROMが2つ以上あります。片方を別のフォルダに移してください。</td></tr>
     <tr><td>「（既存あり）」でスキップされた</td><td>リネーム後の名前のファイルが、すでにあります。どちらを残すか決めてから、手で整理してください。</td></tr>
   </table>
@@ -104,7 +105,7 @@
 
 <footer>
   <div class="fname">JPEmu Project</div>
-  <div><a href="/">ホーム</a> ／ <a href="/guide/">ガイド</a> ／ <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> ／ <a href="/en/guide/rename-roms-with-dat.html" hreflang="en" lang="en">English</a></div>
+  <div><a href="/">ホーム</a> ／ <a href="/guide/">ガイド</a> ／ <a href="https://github.com/jpemu-project/JPEmu-Renamer">GitHub</a> ／ <a href="/en/guide/rename-roms-with-dat.html" hreflang="en" lang="en">English</a> ／ <a href="/zh-hant/guide/rename-roms-with-dat.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
   <div>このサイトではROMファイルやBIOSを配布していません。ゲーム名・商標は各権利者に帰属します。</div>
   <div>このサイトでは、個人を特定しない形でアクセス数を数えています（Cloudflare Web Analytics、クッキーなし）。</div>
   <div>© 2026 JPEmu Project</div>

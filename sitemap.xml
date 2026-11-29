@@ -36,4 +36,16 @@
     <loc>https://jpemu-project.github.io/en/releases/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
+  <url>
+    <loc>https://jpemu-project.github.io/zh-hant/guide/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://jpemu-project.github.io/zh-hant/guide/rename-roms-with-dat.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://jpemu-project.github.io/zh-hant/guide/japanese-dat.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
 </urlset>
