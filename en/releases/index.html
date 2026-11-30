@@ -50,6 +50,28 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v1-9-1">
+    <h2>1.9.1 <small>2026.11.30</small></h2>
+    <p class="sum">Four new systems (138 in total), and games now start from folders with Japanese names.</p>
+    <h3>NEW SYSTEMS</h3>
+    <ul>
+      <li>138 systems in total (4 added): RPG Maker 2000 / 2003 (EasyRPG), MSX2+ / MSX turbo R (openMSX) and Sega ST-V (Kronos). openMSX can now also be chosen for MSX and MSX2.</li>
+      <li>RPG Maker reads a game folder (the one with <code>RPG_RT.ldb</code>) or a ZIP. MSX2+ runs on the free C-BIOS. turbo R needs the system ROMs and ST-V needs <code>stvbios.zip</code> (ST-V needs graphics with OpenGL 4.3).</li>
+      <li>RPG Maker and ST-V have not been tried with real games yet.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Fixed games not starting on some cores (such as Mesen) when the ROM, BIOS or save folder or file name contains Japanese characters, including when the Windows user name is Japanese.</li>
+      <li>Fixed track files not being found for CD images (.cue / .gdi) with Japanese names.</li>
+      <li>Fixed some text being cut off or outdated in Polish and other languages.</li>
+    </ul>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>Reviewed the wording in all 16 languages. The BIOS instructions now match the current rules in every language, and the help in the other 14 languages covers the new systems, internet connection and box art images.</li>
+      <li>The English status "Rename" is now "Name differs", and the Status column width now fits each language.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-9-0">
     <h2>1.9.0 <small>2026.11.28</small></h2>
     <p class="sum">Added "Connect to the internet" to the system settings of Nintendo DS, Dreamcast and PSP.</p>
