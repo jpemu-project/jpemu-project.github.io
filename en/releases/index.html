@@ -50,6 +50,18 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v1-10-0">
+    <h2>1.10.0 <small>2026.11.30</small></h2>
+    <p class="sum">ROMs and BIOS files outside the exe's folder can now travel with it too.</p>
+    <h3>NEW FEATURE</h3>
+    <ul>
+      <li>Added "Portable base folder" to Settings. Choose a folder that contains the exe's folder (for example the one that also holds your ROMs and BIOS), and the locations of ROMs, DATs, BIOS and so on inside it are saved relative to the exe.</li>
+      <li>So the whole folder keeps working when copied to a USB drive or when the drive letter changes. The ROM scan records are saved the same way, so ROMs are not read again after moving (when the copy keeps the file dates).</li>
+      <li>When the field is empty, nothing changes (only the exe's folder is portable).</li>
+      <li>This has not been tried on a real USB drive yet (it was checked by moving to another drive letter and another location).</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-9-1">
     <h2>1.9.1 <small>2026.11.30</small></h2>
     <p class="sum">Four new systems (138 in total), and games now start from folders with Japanese names.</p>
