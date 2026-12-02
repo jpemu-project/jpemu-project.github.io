@@ -50,6 +50,21 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v1-13-0">
+    <h2>1.13.0 <small>2026.12.02</small></h2>
+    <p class="sum">"Save states" are now called "Quick save / Quick load", and their keys use Alt.</p>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>"Save state / Load state" is now "Quick save / Quick load" everywhere (menu, hotkeys, messages, play settings and help).</li>
+      <li>The default keys are now <code>Alt+F2</code> for quick save and <code>Alt+F3</code> for quick load. You can change them in the hotkey settings. Settings that still use the old default keys (F2 / F4) move to the new keys automatically, and keys you changed yourself are kept.</li>
+      <li>Load is not <code>Alt+F4</code> because that is the same key that closes a window in Windows.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>On computer systems that send the keyboard to the game, hotkeys combined with Alt (such as quick save) now work, and those keys are no longer sent to the game.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-12-0">
     <h2>1.12.0 <small>2026.12.01</small></h2>
     <p class="sum">Added a cheat code screen, and fixed hard-to-read spots in some themes.</p>
