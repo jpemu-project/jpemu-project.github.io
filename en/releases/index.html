@@ -50,6 +50,26 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v1-14-0">
+    <h2>1.14.0 <small>2026.12.07</small></h2>
+    <p class="sum">In addition to ZIP, 7z and RAR archives are now supported.</p>
+    <h3>NEW FEATURES</h3>
+    <ul>
+      <li>ROMs inside 7z and RAR archives are now scanned and matched against the DAT. The CRC recorded in the archive is used, so matching is usually fast without extracting.</li>
+      <li>Games in 7z and RAR archives can be played with the built-in cores (for cores that cannot open them, the ROM is extracted first).</li>
+      <li>Renaming changes only the archive's file name and never touches its contents, so RAR recovery records keep working.</li>
+      <li>"Extract all ROMs" now works for 7z and RAR too (single-file archives; the original goes to the Recycle Bin only when the size and CRC match).</li>
+      <li>New systems include .7z and .rar in their extensions. For existing systems, add .7z and .rar in the system settings.</li>
+      <li>Split RARs (such as *.part1.rar) and password-protected archives are not scanned, renamed or moved. Together with unreadable archives, their number and names are shown in the status bar.</li>
+      <li>Checked with 7z and RAR5. RAR4 and old-style split archives (.rar + .r00) have not been checked yet.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Starting a game from a damaged archive now shows a clear message.</li>
+      <li>Fixed the app sometimes closing while cleaning up after a game failed to load.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-13-0">
     <h2>1.13.0 <small>2026.12.02</small></h2>
     <p class="sum">"Save states" are now called "Quick save / Quick load", and their keys use Alt.</p>
