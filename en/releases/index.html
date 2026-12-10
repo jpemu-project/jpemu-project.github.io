@@ -50,6 +50,25 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v1-15-0">
+    <h2>1.15.0 <small>2026.12.10</small></h2>
+    <p class="sum">Added a "Classic" theme in the style of old Windows, and fixed gamepads not working and more.</p>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>Added a 7th theme, "Classic": a plain grey look like Windows 98 / 2000, with square corners and no shadows or textures. Choose it in Settings, then Theme.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Fixed gamepads not being recognised. The gamepad library (<code>SDL2.dll</code>) now sits next to the exe. If gamepads cannot be used, the mapping screen shows why.</li>
+      <li>Fixed the bottom of the settings window being hidden behind the taskbar. Every window now fits on the screen when it opens.</li>
+    </ul>
+    <h3>WHEN UPDATING</h3>
+    <ul>
+      <li>From this version, <code>SDL2.dll</code> is also needed for gamepads. When updating, replace both <code>JPEmuRenamer.exe</code> and <code>SDL2.dll</code>.</li>
+      <li>Playing with a real Xbox One controller has not been tested yet.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-14-0">
     <h2>1.14.0 <small>2026.12.07</small></h2>
     <p class="sum">In addition to ZIP, 7z and RAR archives are now supported.</p>
