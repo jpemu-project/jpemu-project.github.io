@@ -200,6 +200,15 @@ dl.spec dd{margin:0;color:var(--sub)}
 .systems ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 24px;font-size:13px;color:var(--sub)}
 .systems li{border-bottom:1px dotted var(--line);padding:4px 0}
 .systems li i{font-style:normal;color:var(--copper);margin-left:4px}
+.systems .find{display:none}
+.systems.js .find{display:block;width:100%;max-width:340px;margin:0 auto 20px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:400 16px var(--f-body)}
+.systems.js .find:focus{outline:none;border-color:var(--copper)}
+.systems.js.short li:not(.pop),.systems.js li.miss{display:none}
+.systems .none,.systems .more{display:none}
+.systems.js .none.on{display:block;margin:8px 0 0;text-align:center;font-size:13px;color:var(--sub)}
+.systems.js .more{display:flex;width:fit-content;margin:22px auto 0;cursor:pointer}
+.systems.js.searching .more{display:none}
+.systems .more [hidden]{display:none}
 .systems .note{margin:14px 0 0;text-align:center;font-size:12px;color:var(--sub)}
 
 ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:0}
@@ -368,6 +377,7 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
     </div>
     <div class="systems">
       <h3><span class="ja">対応ゲーム機（全138機種）</span><span class="en">SUPPORTED SYSTEMS (138)</span></h3>
+      <input class="find" type="search" autocomplete="off" data-ja="機種名で探す（例：サターン）" data-en="Search systems (e.g. Saturn)" placeholder="機種名で探す（例：サターン）" aria-label="機種名で探す（例：サターン）">
       <ul>
         <li><span class="ja">ファミコン</span><span class="en">Famicom / NES</span></li>
         <li><span class="ja">ディスクシステム</span><span class="en">Famicom Disk System</span></li>
@@ -508,6 +518,8 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
         <li><span class="ja">CHIP-8</span><span class="en">CHIP-8</span></li>
         <li><span class="ja">Z-Machine</span><span class="en">Z-Machine / Infocom</span></li>
       </ul>
+      <p class="none"><span class="ja">見つかりませんでした。</span><span class="en">No matching systems.</span></p>
+      <button class="btn more" type="button" aria-expanded="false"><span class="when-short"><span class="ja">138機種すべて見る</span><span class="en">Show all 138 systems</span></span><span class="when-full" hidden><span class="ja">閉じる</span><span class="en">Show less</span></span></button>
       <p class="note"><span class="ja">※順次追加予定</span><span class="en">* More systems will be added over time.</span></p>
     </div>
   </section>
@@ -604,6 +616,7 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
     // the guides exist in Japanese, Traditional Chinese and English; every other language is sent to the English ones
     document.querySelectorAll('.guide-a').forEach(function(a){a.setAttribute('href',l==='ja'?'guide/':(l==='zh-Hant'?'zh-hant/guide/':'en/guide/'))});
     document.querySelectorAll('.rel-a').forEach(function(a){a.setAttribute('href',l==='ja'?'releases/':'en/releases/')});
+    document.querySelectorAll('.systems .find').forEach(function(f){var t=l==='ja'?f.dataset.ja:(l==='en'?f.dataset.en:tr(f.dataset.en,k)); f.placeholder=t; f.setAttribute('aria-label',t)});
     try{localStorage.setItem('lang',l)}catch(e){}
   }
 
@@ -622,6 +635,33 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
   var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(saved&&LANGS.indexOf(saved)>=0?saved:pick());
   sel.addEventListener('change',function(){setLang(sel.value)});
+
+  // supported systems: show the well-known ones first, the rest by search or "show all".
+  // Without JavaScript the whole list stays visible.
+  (function(){
+    var box=document.querySelector('.systems'); if(!box) return;
+    var POP=['Famicom / NES','Super Famicom / SNES','Nintendo 64','Game Boy','Nintendo DS','Mega Drive / Genesis','Sega Saturn','Dreamcast','PC Engine / TurboGrafx-16','PlayStation','Neo Geo','Arcade'];
+    function norm(t){return (t.normalize?t.normalize('NFKC'):t).toLowerCase().replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)}).replace(/[\s\-\/・]/g,'')}
+    var items=[].slice.call(box.querySelectorAll('li')).map(function(li){
+      var ja=li.querySelector('.ja').textContent, e=li.querySelector('.en'), en=(e.dataset.src||e.textContent).replace(/&amp;/g,'&');
+      if(POP.indexOf(en)>=0) li.classList.add('pop');
+      return {li:li,key:norm(ja)+'|'+norm(en)};
+    });
+    var find=box.querySelector('.find'), more=box.querySelector('.more'), none=box.querySelector('.none'), open=false;
+    function draw(){
+      var q=norm(find.value.trim()), hits=0;
+      items.forEach(function(it){var ok=!q||it.key.indexOf(q)>=0; it.li.classList.toggle('miss',!ok); if(ok) hits++});
+      box.classList.toggle('searching',!!q);
+      box.classList.toggle('short',!q&&!open);
+      none.classList.toggle('on',!!q&&!hits);
+      more.setAttribute('aria-expanded',open);
+      more.querySelector('.when-short').hidden=open; more.querySelector('.when-full').hidden=!open;
+    }
+    box.classList.add('js');
+    find.addEventListener('input',draw);
+    more.addEventListener('click',function(){open=!open; draw(); if(!open) box.scrollIntoView()});
+    draw();
+  })();
 
   // each fixed label turns dark on its own once the blue hero is no longer behind it; highlight the section in view
   var hero=document.getElementById('top'), links=[].slice.call(document.querySelectorAll('nav.side a'));
