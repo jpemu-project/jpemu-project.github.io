@@ -190,6 +190,8 @@ dl.spec dt{font:500 11px/2.2 var(--f-label);letter-spacing:.2em;color:var(--copp
 dl.spec dd{margin:0;color:var(--sub)}
 
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.shots-h{margin:0 0 18px;font:400 20px var(--f-serif);letter-spacing:.08em}
+.shots + .shots-h{margin-top:48px}
 .shots figure{margin:0}
 .shots a{display:block;border:1px solid var(--line);overflow:hidden}
 .shots img{display:block;width:100%;height:auto;transition:transform .5s}
@@ -395,6 +397,13 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
         <p><a class="rel-a" href="en/releases/"><span class="ja">リリースノート</span><span class="en">Release notes</span></a></p></div>
       <a class="btn fill" href="https://github.com/jpemu-project/JPEmu-Renamer/releases/latest/download/JPEmuRenamer-win-x64.zip">DOWNLOAD <span class="ja">(ZIP)</span><span class="en">(ZIP)</span></a>
     </div>
+    <div class="dl-card" id="download-android">
+      <div><h3>JPEmu for Android 0.2.0 <span class="ja">ベータ版</span><span class="en">(beta)</span> <span class="rel-date">(2026.12.17)</span> <span class="new-badge">New</span></h3><p><span class="ja">Android 8.0 以降（64bit）・遊ぶことに特化したアプリ</span><span class="en">Android 8.0 or later (64-bit) · an app made for playing</span></p>
+        <p><span class="ja">ベータ版です。動作が不安定なことや、予告なく変わることがあります。気づいたことは Feedback の欄からお知らせください。</span><span class="en">This is a beta version. It may be unstable or change without notice. Please report problems in the Feedback section.</span></p>
+        <p><span class="ja">14機種に対応（ファミコン、スーパーファミコン、ゲームボーイ、ゲームボーイカラー、ゲームボーイアドバンス、メガドライブ、PCエンジンなど）</span><span class="en">Supports 14 systems (Famicom / NES, Super Famicom / SNES, Game Boy, Game Boy Color, Game Boy Advance, Mega Drive / Genesis, PC Engine and more)</span></p>
+        <p><span class="ja">Android の端末で APK をダウンロードして、開くとインストールできます（確認が出たら、このブラウザからのインストールを許可してください）。新しい版は上書きでインストールでき、設定とセーブはそのまま残ります。</span><span class="en">Download the APK on your Android device and open it to install (if asked, allow installs from your browser). A new version can be installed over the old one; your settings and saves are kept.</span></p></div>
+      <a class="btn fill" href="android/JPEmu-Android-0.2.0.apk" download>DOWNLOAD <span class="ja">(APK)</span><span class="en">(APK)</span></a>
+    </div>
     <div class="dl-card">
       <div><h3><span class="ja">各種 DAT(日本語)</span><span class="en">DAT files (Japanese)</span> v1.0.12 <span class="rel-date">(2026.11.25)</span> <span class="new-badge">New</span></h3><p><span class="ja">日本語タイトル・発売日・価格・ジャンル入りのDATを、順次公開します（OfflineList形式）</span><span class="en">DATs with Japanese titles, release dates, prices and genres, released one by one (OfflineList format)</span></p>
         <p>v1.0.12<span class="ja">：46機種・21,128本を収録。</span><span class="en">: 46 systems, 21,128 games.</span></p>
@@ -410,11 +419,19 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
 
   <section class="sec" id="screenshots">
     <div class="sec-head"><h2>Screenshots</h2><p>スクリーンショット</p></div>
+    <h3 class="shots-h">Windows</h3>
     <div class="shots">
       <figure><a href="img/main.jpg" target="_blank" rel="noopener"><img src="img/main.jpg" width="1280" height="800" loading="lazy" alt="ゲーム一覧と自動プレビュー"></a><figcaption><span class="ja">ゲーム一覧と自動プレビュー</span><span class="en">Game list and auto preview</span></figcaption></figure>
       <figure><a href="img/rename.jpg" target="_blank" rel="noopener"><img src="img/rename.jpg" width="1280" height="800" loading="lazy" alt="DATでリネーム"></a><figcaption><span class="ja">DATでリネーム（変更前と変更後を確認）</span><span class="en">Renaming with a DAT, before and after</span></figcaption></figure>
       <figure><a href="img/play.jpg" target="_blank" rel="noopener"><img src="img/play.jpg" width="895" height="759" loading="lazy" alt="内蔵コアでプレイ"></a><figcaption><span class="ja">内蔵コアでプレイ</span><span class="en">Playing with a built-in core</span></figcaption></figure>
       <figure><a href="img/dark.jpg" target="_blank" rel="noopener"><img src="img/dark.jpg" width="1280" height="800" loading="lazy" alt="ダークテーマ"></a><figcaption><span class="ja">ダークテーマ（全7テーマ）</span><span class="en">Dark theme (one of seven)</span></figcaption></figure>
+    </div>
+    <h3 class="shots-h">Android <span class="ja">（ベータ版）</span><span class="en">(beta)</span></h3>
+    <div class="shots">
+      <figure><a href="img/android-main.jpg" target="_blank" rel="noopener"><img src="img/android-main.jpg" width="1280" height="800" loading="lazy" alt="Android版：機種の一覧・ゲームの一覧・設定"></a><figcaption><span class="ja">機種の一覧・ゲームの一覧・設定</span><span class="en">System list, game list and settings</span></figcaption></figure>
+      <figure><a href="img/android-play.jpg" target="_blank" rel="noopener"><img src="img/android-play.jpg" width="1280" height="800" loading="lazy" alt="Android版：ゲームをプレイ"></a><figcaption><span class="ja">画面のボタンでプレイ（ゲームパッドにも対応）</span><span class="en">Playing with on-screen buttons (gamepads also work)</span></figcaption></figure>
+      <figure><a href="img/android-themes.jpg" target="_blank" rel="noopener"><img src="img/android-themes.jpg" width="1280" height="800" loading="lazy" alt="Android版：7種類のテーマ"></a><figcaption><span class="ja">Windows版と同じ7テーマ</span><span class="en">The same seven themes as the Windows version</span></figcaption></figure>
+      <figure><a href="img/android-play-themes.jpg" target="_blank" rel="noopener"><img src="img/android-play-themes.jpg" width="1280" height="800" loading="lazy" alt="Android版：プレイ画面のテーマ"></a><figcaption><span class="ja">プレイ画面もテーマに合わせて変わります</span><span class="en">The play screen follows the theme</span></figcaption></figure>
     </div>
     <div class="systems">
       <h3><span class="ja">対応ゲーム機（全138機種）</span><span class="en">SUPPORTED SYSTEMS (138)</span></h3>
