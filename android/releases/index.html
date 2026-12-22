@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>リリースノート｜JPEmu for Android</title>
+<meta name="description" content="無料の Android 用エミュレーターランチャー JPEmu for Android の変更点。新機種の追加、セーブの不具合の修正などを、新しいバージョンから順に載せています。">
+<link rel="canonical" href="https://jpemu-project.github.io/android/releases/">
+<link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/android/releases/">
+<link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/android/releases/">
+<link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/android/releases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JPEmu Renamer">
+<meta property="og:title" content="リリースノート｜JPEmu for Android">
+<meta property="og:description" content="JPEmu for Android の変更点（新機種の追加・不具合の修正）。">
+<meta property="og:url" content="https://jpemu-project.github.io/android/releases/">
+<meta property="og:image" content="https://jpemu-project.github.io/img/android-main.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e24be121c1d54c88b2a93acdfb88f5db"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/app-icon-256.png">
+<link rel="stylesheet" href="/guide/guide.css">
+<style>
+.ver{margin:72px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.ver:first-of-type{margin-top:40px}
+.ver h2{margin:0;padding:0;border:0}
+.ver h2 small{margin-left:10px;font:400 13px var(--f-body);letter-spacing:.04em;color:var(--sub)}
+.ver .sum{margin:8px 0 0;color:var(--sub)}
+.ver h3{margin:24px 0 0;font:500 11px var(--f-label);letter-spacing:.24em;color:var(--copper)}
+.ver h3 + ul{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/">JPEmu<small>RENAMER</small></a>
+  <nav>
+    <a href="/guide/">ガイド</a>
+    <a class="hide-s" href="/en/android/releases/" hreflang="en" lang="en">English</a>
+    <a class="dl" href="/android/#download-android">ダウンロード</a>
+  </nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/">ホーム</a> ／ <a href="/android/">Android版</a></p>
+  <p class="eyebrow">RELEASE NOTES · ANDROID</p>
+  <h1>リリースノート（Android版）</h1>
+  <p class="lead">JPEmu for Android の変更点です。新しいバージョンから順に載せています。最新版は、<a href="/android/#download-android">Android版のページ</a>から入手できます。Windows版は<a href="/releases/">こちら</a>です。</p>
+
+  <section class="ver" id="v1-02">
+    <h2>1.02 <small>2026.12.23</small></h2>
+    <p class="sum">パッケージ画像が「見つからない」のままになることがある不具合を直しました。</p>
+    <h3>バグ修正</h3>
+    <ul>
+      <li>保存してあるゲームの一覧（CRC と名前の対応）が欠けていても使い続けていたため、パッケージ画像が「見つからない」のままになることがありました。ボタンを押すたびに一覧を取り直し、一覧に無い ROM は CRC を計算し直して確かめるようにしました。見つからなかったものの内訳（一覧に無い・画像集に画像が無い）も表示します</li>
+      <li>日時を返さない保存先でも、PC で進めたセーブに気づくようにしました</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v1-01">
+    <h2>1.01 <small>2026.12.23</small></h2>
+    <p class="sum">前のセーブに戻せるようにしました。古いセーブが使われることがある不具合も直しました。</p>
+    <h3>新機能</h3>
+    <ul>
+      <li>設定に「前のセーブに戻す」を足しました。戻す前のセーブも残るので、もう一度戻せます</li>
+    </ul>
+    <h3>バグ修正</h3>
+    <ul>
+      <li>クラウドが日時だけを変えたときや、書き込みが途中で止まったあとに遊んだときも、進めた分を使うようにしました</li>
+      <li>いくつかのファイルで1つのセーブになるゲームは、控えも組ごと残すようにしました</li>
+      <li>設定の版の表記に残っていた「（ベータ版）」を外しました</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v1-00">
+    <h2>1.00 <small>2026.12.22</small></h2>
+    <p class="sum">ベータ版を外して、1.00 にしました。対応ゲーム機が14機種から29機種になりました。セーブが消える不具合も直しました。</p>
+    <h3>新機種（15機種）</h3>
+    <ul>
+      <li>ディスクシステム（BIOS を選ぶ画面と、メニューの「ディスクの面を入れ替える」付き）</li>
+      <li>ニンテンドウ64、64DD（アナログスティック・C ボタン・Z を画面に出します。ゲームパッドの左右のスティックも使えます）</li>
+      <li>ゲームキューブ、Wii</li>
+      <li>ニンテンドーDS（2画面とタッチ）、ニンテンドー3DS</li>
+      <li>バーチャルボーイ、スーパー32X、PCエンジン スーパーグラフィックス</li>
+      <li>セガサターン、ドリームキャスト（CD の読み込みとディスクの入れ替えに対応）</li>
+      <li>プレイステーション、プレイステーション2、PSP</li>
+    </ul>
+    <p class="sum">ディスクシステム・64DD・セガサターンには、ご自身の本体から用意した BIOS が必要です。ニンテンドー3DSには、OpenGL ES 3.2 に対応した端末が必要です。ゲームキューブ・Wii・プレイステーション2・セガサターン・3DS は、まだ実際のゲームでの確認が十分ではありません。</p>
+    <h3>新機能</h3>
+    <ul>
+      <li>メニューからチートコードを使えるようになりました（ゲームごとに保存されます）</li>
+      <li>設定の「コアをまとめて更新」で、新しい版があるコアだけを取り直せます</li>
+    </ul>
+    <h3>UIの変更</h3>
+    <ul>
+      <li>全機種のボタンを、本物のコントローラーに合わせました。メガドライブは6ボタンになり、プレイステーションとプレイステーション2に右スティックと L3・R3、ゲームキューブに C スティック、Wii に HOME が付きました</li>
+      <li>ネオジオポケットとワンダースワンのアイコンを、実機の絵にしました</li>
+      <li>メニューの「やめる」を「ゲーム終了」にしました</li>
+    </ul>
+    <h3>バグ修正</h3>
+    <ul>
+      <li>セーブを読めなかったときに、空のセーブで始めて元のセーブを上書きしていたのを直しました。読めなければ、始めずに知らせます</li>
+      <li>PC で進めたセーブが、控えも残らずに上書きされることがあったのを直しました。使わなかったほうは、上書きする前に <code>saves-old</code> に残します</li>
+      <li>保存先に書く前にアプリの中にも書いておき、途中で止まってもセーブを失わないようにしました</li>
+      <li>ゲームボーイの時計を、セーブと同じ場所の <code>.rtc</code> に保存するようにしました（Windows版と同じ形です）</li>
+      <li>コアが自分で作るセーブも、選んだ保存先に写すようにしました（PSP・ドリームキャスト・セガサターン・ゲームキューブ・Wii・プレイステーション2・3DS）</li>
+      <li>ゲームを終えてすぐに次のゲームを始めると、閉じてしまうのを直しました</li>
+      <li>大きなクイックセーブで、メモリー不足で落ちることがあるのを直しました</li>
+      <li>文字の大きさなどを変えたときに、ゲームが最初からになるのを直しました</li>
+      <li>ZIP の中の同じ名前のファイルや cue/gdi、.bin だけの差し替えに対応しました</li>
+      <li>音量ボタンで、いつもメディアの音量が変わるようにしました（音が鳴っていないときに、着信音の音量が変わっていました）</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-3">
+    <h2>0.2.3 <small>2026.12.19</small></h2>
+    <p class="sum">パッケージ画像の取得を、確実にしました。</p>
+    <h3>バグ修正</h3>
+    <ul>
+      <li>パッケージ画像の取得で、「画像が無い」と「取れなかった」を分けて数えるようにしました。混み合っているときなどに取れなかったものは、少し待って3回までやり直します</li>
+      <li>取れなかった本数を結果に出し、理由を記録に残します。名前の一覧は、通信に失敗したときに中身の少ない一覧で代用しません</li>
+    </ul>
+    <h3>UIの変更</h3>
+    <ul>
+      <li>6本まで同時に取るようにして、ダウンロード中も画面が消えないようにしました</li>
+      <li>ボタンの名前を「パッケージ画像ダウンロード」にしました</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-2">
+    <h2>0.2.2 <small>2026.12.18</small></h2>
+    <p class="sum">パッケージ画像を、ボタンを押したときだけ取るようにしました。</p>
+    <h3>UIの変更</h3>
+    <ul>
+      <li>一覧を開いたときに、画像を自動で取らないようにしました。一覧には保存してある画像だけを出し、ネットにはつなぎません。「まとめてダウンロード」を押したときだけ取ります（進み具合と「やめる」も出ます）</li>
+    </ul>
+    <h3>バグ修正</h3>
+    <ul>
+      <li>機種の名前の一覧（DAT）を読む処理が、スマホでは何分もかかっていたのを直しました</li>
+      <li>画像集の別名（リンク）のときに、本物の画像を取りに行くようにしました</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-1">
+    <h2>0.2.1 <small>2026.12.17</small></h2>
+    <p class="sum">遊ぶ画面のロゴの大きさを直しました。</p>
+    <h3>UIの変更</h3>
+    <ul>
+      <li>遊ぶ画面の枠のロゴを、Windows版と同じ割合の大きさにしました</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-0">
+    <h2>0.2.0 <small>2026.12.17</small></h2>
+    <p class="sum">最初の公開版（ベータ版）です。</p>
+    <ul>
+      <li>libretro コアで遊べる、遊ぶことに特化した Android 用のランチャーです。14機種に対応しました</li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>JPEmu for Android をためす</h2>
+    <p>無料。Android 8.0 以降（64bit）で動きます。</p>
+    <a class="btn fill" href="/android/#download-android">ダウンロード</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fname">JPEmu Project</div>
+  <div><a href="/">ホーム</a> ／ <a href="/android/">Android版</a> ／ <a href="/android/releases/">リリースノート（Android）</a> ／ <a href="/en/android/releases/" hreflang="en" lang="en">English</a></div>
+  <div>このサイトではROMファイルやBIOSを配布していません。ゲーム名・商標は各権利者に帰属します。</div>
+  <div>このサイトでは、個人を特定しない形でアクセス数を数えています（Cloudflare Web Analytics、クッキーなし）。</div>
+  <div>© 2026 JPEmu Project</div>
+</footer>
+</body>
+</html>

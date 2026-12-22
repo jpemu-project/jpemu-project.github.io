@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Release notes | JPEmu for Android</title>
+<meta name="description" content="What changed in JPEmu for Android, a free Android emulator launcher: new systems, save fixes and more, newest version first.">
+<link rel="canonical" href="https://jpemu-project.github.io/en/android/releases/">
+<link rel="alternate" hreflang="ja" href="https://jpemu-project.github.io/android/releases/">
+<link rel="alternate" hreflang="en" href="https://jpemu-project.github.io/en/android/releases/">
+<link rel="alternate" hreflang="x-default" href="https://jpemu-project.github.io/en/android/releases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JPEmu Renamer">
+<meta property="og:title" content="Release notes | JPEmu for Android">
+<meta property="og:description" content="What changed in JPEmu for Android (new systems and fixes).">
+<meta property="og:url" content="https://jpemu-project.github.io/en/android/releases/">
+<meta property="og:image" content="https://jpemu-project.github.io/img/android-main.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e24be121c1d54c88b2a93acdfb88f5db"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/app-icon-256.png">
+<link rel="stylesheet" href="/guide/guide.css">
+<style>
+.ver{margin:72px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.ver:first-of-type{margin-top:40px}
+.ver h2{margin:0;padding:0;border:0}
+.ver h2 small{margin-left:10px;font:400 13px var(--f-body);letter-spacing:.04em;color:var(--sub)}
+.ver .sum{margin:8px 0 0;color:var(--sub)}
+.ver h3{margin:24px 0 0;font:500 11px var(--f-label);letter-spacing:.24em;color:var(--copper)}
+.ver h3 + ul{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/">JPEmu<small>RENAMER</small></a>
+  <nav>
+    <a href="/en/guide/">Guide</a>
+    <a class="hide-s" href="/android/releases/" hreflang="ja" lang="ja">日本語</a>
+    <a class="dl" href="/android/#download-android">DOWNLOAD</a>
+  </nav>
+</header>
+
+<main>
+  <p class="crumb"><a href="/">Home</a> / <a href="/android/">Android</a></p>
+  <p class="eyebrow">RELEASE NOTES · ANDROID</p>
+  <h1>Release notes (Android)</h1>
+  <p class="lead">What changed in JPEmu for Android, newest version first. Get the latest version from the <a href="/android/#download-android">Android page</a>. Release notes for the Windows version are <a href="/en/releases/">here</a>.</p>
+
+  <section class="ver" id="v1-02">
+    <h2>1.02 <small>2026.12.23</small></h2>
+    <p class="sum">Fixed box art that could stay "not found".</p>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>The saved game list (the CRC-to-name table) could be incomplete and was still used, so some box art stayed "not found". The list is now downloaded again each time you press the button, and ROMs that are not in the list are checked by recalculating their CRC. The result also shows why images were not found (not in the list, or no image in the collection).</li>
+      <li>The app now notices a save advanced on the PC even when the save folder does not report a modified time.</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v1-01">
+    <h2>1.01 <small>2026.12.23</small></h2>
+    <p class="sum">You can now go back to a previous save. Also fixed old saves sometimes being used.</p>
+    <h3>NEW</h3>
+    <ul>
+      <li>Added "Restore previous save" to Settings. The save you replace is kept too, so you can switch back again.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Progress is now used even when a cloud service only changed the timestamp, or when you played after a write was interrupted.</li>
+      <li>For games whose save is made of several files, the backup is also kept as a set.</li>
+      <li>Removed "(beta)" that was still shown in the version in Settings.</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v1-00">
+    <h2>1.00 <small>2026.12.22</small></h2>
+    <p class="sum">The beta label is gone: this is version 1.00. Supported systems grew from 14 to 29, and a bug that could erase a save was fixed.</p>
+    <h3>NEW SYSTEMS (15)</h3>
+    <ul>
+      <li>Famicom Disk System (with a screen to pick the BIOS and "Switch disk side" in the menu)</li>
+      <li>Nintendo 64 and 64DD (analog stick, C buttons and Z are shown on screen; the left and right sticks of a gamepad also work)</li>
+      <li>GameCube and Wii</li>
+      <li>Nintendo DS (two screens and touch) and Nintendo 3DS</li>
+      <li>Virtual Boy, Sega 32X and PC Engine SuperGrafx</li>
+      <li>Sega Saturn and Dreamcast (CD loading and disc swapping)</li>
+      <li>PlayStation, PlayStation 2 and PSP</li>
+    </ul>
+    <p class="sum">Disk System, 64DD and Saturn need a BIOS from your own console. Nintendo 3DS needs a device with OpenGL ES 3.2. GameCube, Wii, PlayStation 2, Saturn and 3DS are not yet well tested with real games.</p>
+    <h3>NEW</h3>
+    <ul>
+      <li>Cheat codes can be used from the menu (saved per game).</li>
+      <li>"Update all cores" in Settings re-downloads only the cores that have a newer version.</li>
+    </ul>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>Buttons for every system now match the real controller. Mega Drive has six buttons; PlayStation and PlayStation 2 gained the right stick and L3/R3, GameCube the C stick, and Wii the HOME button.</li>
+      <li>The Neo Geo Pocket and WonderSwan icons now show the real consoles.</li>
+      <li>"Quit" in the menu is now "Exit game".</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>If a save could not be read, the game started with an empty save and overwrote the old one. The app now tells you instead of starting the game.</li>
+      <li>A save you advanced on the PC could be overwritten without any backup. The one that is not used is now kept in <code>saves-old</code> before anything is overwritten.</li>
+      <li>The save is also written inside the app before the chosen folder, so it is not lost if the write stops halfway.</li>
+      <li>The Game Boy clock is now saved to an <code>.rtc</code> file next to the save (the same form as on Windows).</li>
+      <li>Saves made by the cores themselves are now copied to the chosen folder (PSP, Dreamcast, Saturn, GameCube, Wii, PlayStation 2 and 3DS).</li>
+      <li>Starting a game right after finishing another no longer closes it.</li>
+      <li>Large quick saves no longer crash the app by running out of memory.</li>
+      <li>Changing the text size and similar settings no longer restarts the game from the beginning.</li>
+      <li>Same-named files inside a ZIP, cue/gdi sets and replacing only the .bin are now handled.</li>
+      <li>The volume buttons now always change the media volume (they changed the ringtone volume when no sound was playing).</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-3">
+    <h2>0.2.3 <small>2026.12.19</small></h2>
+    <p class="sum">Made downloading box art more reliable.</p>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Box art that does not exist and box art that could not be fetched are now counted separately. Images that fail for a reason such as a busy server are retried up to three times after a short wait.</li>
+      <li>The number of images that could not be fetched is shown in the result, and the reason is written to the log. A failed connection no longer falls back to a list with fewer names.</li>
+    </ul>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>Up to six images are downloaded at once, and the screen is no longer cleared while downloading.</li>
+      <li>The button is now called "Download box art".</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-2">
+    <h2>0.2.2 <small>2026.12.18</small></h2>
+    <p class="sum">Box art is now downloaded only when you press the button.</p>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>Box art is no longer fetched automatically when you open a list. The list shows only saved images and does not go online. Images are downloaded only when you press the bulk download button (with progress and a stop button).</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Reading the list of game names (DAT) took minutes on a phone; it is now fast.</li>
+      <li>When an image collection entry is an alias (a link), the real image is now fetched.</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-1">
+    <h2>0.2.1 <small>2026.12.17</small></h2>
+    <p class="sum">Fixed the size of the logo on the play screen.</p>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>The logo on the frame of the play screen now has the same proportions as on Windows.</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v0-2-0">
+    <h2>0.2.0 <small>2026.12.17</small></h2>
+    <p class="sum">The first public version (beta).</p>
+    <ul>
+      <li>An Android launcher focused on playing games with libretro cores. It supported 14 systems.</li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Try JPEmu for Android</h2>
+    <p>Free. Runs on Android 8.0 or later (64-bit).</p>
+    <a class="btn fill" href="/android/#download-android">DOWNLOAD</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fname">JPEmu Project</div>
+  <div><a href="/">Home</a> / <a href="/android/">Android</a> / <a href="/en/android/releases/">Release notes (Android)</a> / <a href="/android/releases/" hreflang="ja" lang="ja">日本語</a></div>
+  <div>No ROM or BIOS files are distributed here. Game titles and trademarks belong to their owners.</div>
+  <div>This site counts visits in a way that does not identify individuals (Cloudflare Web Analytics, no cookies).</div>
+  <div>© 2026 JPEmu Project</div>
+</footer>
+</body>
+</html>

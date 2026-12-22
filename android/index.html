@@ -376,7 +376,8 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
     <div class="sec-head"><h2>Download</h2><p><span class="ja">ダウンロード（Android版）</span><span class="en">For the Android version</span></p></div>
     <div class="dl-card">
       <div><h3>JPEmu for Android 1.02 <span class="rel-date">(2026.12.23)</span> <span class="new-badge">New</span></h3><p><span class="ja">Android 8.0 以降（64bit）・遊ぶことに特化したアプリ</span><span class="en">Android 8.0 or later (64-bit) · an app made for playing</span></p>
-        <p><span class="ja">Android の端末で APK をダウンロードして、開くとインストールできます（確認が出たら、このブラウザからのインストールを許可してください）。新しい版は上書きでインストールでき、設定とセーブはそのまま残ります。</span><span class="en">Download the APK on your Android device and open it to install (if asked, allow installs from your browser). A new version can be installed over the old one; your settings and saves are kept.</span></p></div>
+        <p><span class="ja">Android の端末で APK をダウンロードして、開くとインストールできます（確認が出たら、このブラウザからのインストールを許可してください）。新しい版は上書きでインストールでき、設定とセーブはそのまま残ります。</span><span class="en">Download the APK on your Android device and open it to install (if asked, allow installs from your browser). A new version can be installed over the old one; your settings and saves are kept.</span></p>
+        <p><a class="rel-a" href="/en/android/releases/"><span class="ja">リリースノート</span><span class="en">Release notes</span></a></p></div>
       <a class="btn fill" href="JPEmu-Android-1.02.apk" download>DOWNLOAD <span class="ja">(APK)</span><span class="en">(APK)</span></a>
     </div>
     <dl class="spec">
@@ -502,7 +503,7 @@ footer .fname{font:300 26px var(--f-serif);letter-spacing:.2em;color:var(--ink);
     EN.forEach(function(s){s.innerHTML=(l==='ja'||l==='en')?s.dataset.src:tr(s.dataset.src,k)});
     // the guides exist in Japanese, Traditional Chinese and English; every other language is sent to the English ones
     document.querySelectorAll('.guide-a').forEach(function(a){a.setAttribute('href',l==='ja'?'guide/':(l==='zh-Hant'?'zh-hant/guide/':'en/guide/'))});
-    document.querySelectorAll('.rel-a').forEach(function(a){a.setAttribute('href',l==='ja'?'releases/':'en/releases/')});
+    document.querySelectorAll('.rel-a').forEach(function(a){a.setAttribute('href',l==='ja'?'/android/releases/':'/en/android/releases/')});
     document.querySelectorAll('.systems .find').forEach(function(f){var t=l==='ja'?f.dataset.ja:(l==='en'?f.dataset.en:tr(f.dataset.en,k)); f.placeholder=t; f.setAttribute('aria-label',t)});
     try{localStorage.setItem('lang',l)}catch(e){}
   }
