@@ -50,6 +50,39 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v2-0-3">
+    <h2>2.0.3 <small>2026.12.22</small></h2>
+    <p class="sum">Fixes a bug that could erase a save. Updating is recommended for everyone using 2.0.2 or earlier.</p>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Saves: if a save file could not be read when a game started (for example, while a sync app was using it), the game began with an empty save and overwrote the old one. The app now waits and tries again, and if the save still cannot be read, it tells you instead of starting the game. The same applies to saves made by the cores themselves (.sav, memory cards and so on).</li>
+      <li>Game Boy clock: the clock of games such as Pokémon Gold, Silver and Crystal was reset at every start. It is now kept in an .rtc file next to the save. Set the time in the game once after updating.</li>
+      <li>DOSBox Pure saves: .pure.zip saves now follow a renamed game and are no longer listed as games.</li>
+      <li>When a save cannot be written: you are told during play. Progress that could not be written at the end is kept as a dated .bak file.</li>
+      <li>With "save next to the ROM" on, the ROM itself is no longer copied each time you play.</li>
+    </ul>
+  </section>
+
+  <section class="ver" id="v2-0-2">
+    <h2>2.0.2 <small>2026.12.22</small></h2>
+    <p class="sum">A bug-fix release for problems that affected your data. Updating is recommended.</p>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Saves: saves and quick saves now follow a ROM when it is renamed or moved, and when you undo. An existing save is never overwritten; you are told instead.</li>
+      <li>CD games: a .cue, .gdi or .ccd and its tracks are shown as one game, and tracks are never renamed. Disks used by an .m3u keep their names.</li>
+      <li>Settings, ratings and history: they are no longer replaced by empty ones when another program (such as a sync app) is using the file.</li>
+      <li>Undo history: a failure to save it no longer loses the record or leaves the app busy.</li>
+      <li>Names inside ZIP files: Japanese names are no longer garbled, and names inside ZIP files over 2 GB can be changed.</li>
+      <li>ROM folders: the scan cache of a disconnected drive is kept, and files already moved to a folder inside the ROM folder are not moved again.</li>
+      <li>During play: a failed quick save no longer stops the game, settings changed after editing the system during play are saved, and starting a game while the previous one is still closing now works. A game being played cannot be renamed.</li>
+      <li>Game images: images that failed to download because of a connection problem are now tried again, and the image list downloads faster.</li>
+      <li>Fixed the app staying busy when switching to a system that is not set up yet.</li>
+      <li>RPG_RT.ldb, needed by RPG Maker games, is no longer compressed by the archive tool.</li>
+      <li>Common error reasons are shown in the display language.</li>
+    </ul>
+    <p class="sum">Note: saves of games renamed with 2.0.1 or earlier may still have the old name. They are not lost: rename the save file to match the current ROM name to use it again.</p>
+  </section>
+
   <section class="ver" id="v2-0-1">
     <h2>2.0.1 <small>2026.12.22</small></h2>
     <p class="sum">Fixed how a cleared rating looks.</p>
