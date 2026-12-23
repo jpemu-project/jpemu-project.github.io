@@ -60,7 +60,7 @@
     <li><div><strong>Add a system</strong><span>Use "+ Add system" at the bottom left. If you choose a preset, the extensions, icon, color and built-in core are filled in for you.</span></div></li>
     <li><div><strong>Set the DAT file and the ROM folder</strong><span>In "System settings", set the DAT file, the ROM folder (separate several with <code>;</code>) and the extensions to read (for example <code>.nes;.zip</code>). Once set, the ROMs are read and matched automatically. From the second time on, unchanged files are skipped, so it finishes quickly.</span></div></li>
     <li><div><strong>Check the result on the Rename tab</strong><span>Switch to the "Rename" tab at the top. The current file name and the name in the DAT are shown side by side.</span></div></li>
-    <li><div><strong>Run the rename</strong><span>Look at the rows marked "Rename". Uncheck any row you do not want to rename. The right side shows "Before" and "After" for the selected row. When it looks right, press "Rename" at the bottom and choose "Yes" in the confirmation.</span></div></li>
+    <li><div><strong>Run the rename</strong><span>Look at the rows marked "Name differs". Uncheck any row you do not want to rename. The right side shows "Before" and "After" for the selected row. When it looks right, press "Rename" at the bottom and choose "Yes" in the confirmation.</span></div></li>
     <li><div><strong>Undo if you change your mind</strong><span>"Undo" on the Rename tab reverts the last run completely. Press it again to revert the run before that (up to the last 50 runs).</span></div></li>
   </ol>
 
@@ -73,7 +73,7 @@
   <table>
     <tr><th>Status</th><th>Meaning</th><th>Renamed?</th></tr>
     <tr><td>Match</td><td>The CRC32 matches and the name is already the same as the DAT.</td><td>No need</td></tr>
-    <tr><td>Rename</td><td>The CRC32 matches but the name differs from the DAT.</td><td>Yes</td></tr>
+    <tr><td>Name differs</td><td>The CRC32 matches but the name differs from the DAT.</td><td>Yes</td></tr>
     <tr><td>Duplicate</td><td>A file for the same title already exists.</td><td>No</td></tr>
     <tr><td>Not in DAT</td><td>The CRC32 is not in the DAT.</td><td>No</td></tr>
     <tr><td>Missing</td><td>It is in the DAT, but you do not have the file.</td><td>-</td></tr>
