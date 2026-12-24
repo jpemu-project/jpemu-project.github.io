@@ -91,7 +91,7 @@ sub make {
   $t =~ s{(<img src="[^"]*?img/(?:android-)?(theme-\w+)\.jpg"[^>]*) alt="[^"]*"}{ '' . $1 . ' alt="' . ($alt{$2} // die "make-en: no alt for $2\n") . '"' }ge;
 
   # addresses: shared files from the top, pages to their English version
-  $t =~ s{(href|src)="(?:\.\./)?(img/|dat/|lang\.js|comments\.js)}{$1="/$2}g;
+  $t =~ s{(href|src)="(?:\.\./)?(img/|dat/|mac/|lang\.js|comments\.js)}{$1="/$2}g;
   $t =~ s{href="(JPEmu-Android-[^"]+\.apk)"}{href="/android/$1"}g;
   $t =~ s{href="en/}{href="/en/}g;
   $t =~ s{'(guide|zh-hant/guide|zh-hans/guide|en/guide|releases|en/releases)/'}{'/$1/'}g;
