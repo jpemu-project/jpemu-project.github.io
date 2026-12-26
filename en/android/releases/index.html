@@ -50,6 +50,23 @@
   <h1>Release notes (Android)</h1>
   <p class="lead">What changed in JPEmu for Android, newest version first. Get the latest version from the <a href="/android/#download-android">Android page</a>. Release notes for the Windows version are <a href="/en/releases/">here</a>.</p>
 
+  <section class="ver" id="v1-05">
+    <h2>1.05 <small>2026.12.26</small></h2>
+    <p class="sum">You can now change the volume inside the app. Cheat codes written with a space now work too.</p>
+    <h3>NEW</h3>
+    <ul>
+      <li>Added Volume to the in-game menu. It lets you go quieter than the lowest phone volume. The game keeps running, so you can listen while you adjust. The setting is shared by all games.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Cheat codes written with a space, such as 7E3EA2 9F, had no effect on SNES, NES, Game Boy, Genesis / Mega Drive and other systems. This has been fixed, and codes you already saved work as they are.</li>
+      <li>Codes that could not be read were still reported as turned on. The app now tells you which lines cannot be read when you add them.</li>
+      <li>Turning on more than 150 cheat codes in total crashed the app on Genesis / Mega Drive, Master System, Game Gear and SG-1000. Up to 149 can now be used, and the app tells you how many did not fit.</li>
+      <li>The app now correctly says that the PC Engine / TurboGrafx-16 core does not support cheat codes.</li>
+      <li>Corrected the example cheat codes for Master System and Game Gear.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v1-04">
     <h2>1.04 <small>2026.12.24</small></h2>
     <p class="sum">Restoring an earlier save is now safe even if it is interrupted. Wording in several languages was also tidied up.</p>
