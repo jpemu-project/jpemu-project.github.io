@@ -14,9 +14,12 @@ sub slurp { open my $f, '<:raw:utf8', $_[0] or return ''; local $/; my $t = <$f>
 sub must { my ($ok, $what) = @_; die "make-en: could not find: $what\n" unless $ok }
 
 my %alt = (
-  'theme-light' => 'Main window, Light theme', 'theme-dark' => 'Main window, Dark theme', 'theme-aqua' => 'Main window, Aqua theme',
-  'theme-metal' => 'Main window, Metal theme', 'theme-pink' => 'Main window, Pink theme', 'theme-classic' => 'Main window, Classic theme',
-  'theme-chic' => 'Main window, Chic theme',
+  'theme-light' => 'Main window, Light Mode', 'theme-dark' => 'Main window, Dark Mode', 'theme-aqua' => 'Main window, Aqua Blue',
+  'theme-metal' => 'Main window, Solid Metal', 'theme-bitterchoco' => 'Main window, Bitter Choco', 'theme-strawberrychoco' => 'Main window, Strawberry Choco',
+  'theme-chinared' => 'Main window, China Red',
+  'android-theme-light' => 'Main window, Light theme', 'android-theme-dark' => 'Main window, Dark theme', 'android-theme-aqua' => 'Main window, Aqua theme',
+  'android-theme-metal' => 'Main window, Metal theme', 'android-theme-pink' => 'Main window, Pink theme', 'android-theme-chic' => 'Main window, Chic theme',
+  'android-theme-classic' => 'Main window, Classic theme',
 );
 
 sub head {
@@ -88,7 +91,7 @@ sub make {
 
   # picture descriptions: the caption where there is one, otherwise the table above
   $t =~ s{alt="[^"]*"(></a><figcaption><span class="en">)([^<]*)(</span>)}{alt="$2"$1$2$3}g;
-  $t =~ s{(<img src="[^"]*?img/(?:android-)?(theme-\w+)\.jpg"[^>]*) alt="[^"]*"}{ '' . $1 . ' alt="' . ($alt{$2} // die "make-en: no alt for $2\n") . '"' }ge;
+  $t =~ s{(<img src="[^"]*?img/((?:android-)?theme-\w+)\.jpg"[^>]*) alt="[^"]*"}{ '' . $1 . ' alt="' . ($alt{$2} // die "make-en: no alt for $2\n") . '"' }ge;
 
   # addresses: shared files from the top, pages to their English version
   $t =~ s{(href|src)="(?:\.\./)?(img/|dat/|mac/|lang\.js|comments\.js)}{$1="/$2}g;
