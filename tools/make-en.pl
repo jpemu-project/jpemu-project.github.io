@@ -17,9 +17,9 @@ my %alt = (
   'theme-light' => 'Main window, Light Mode', 'theme-dark' => 'Main window, Dark Mode', 'theme-aqua' => 'Main window, Aqua Blue',
   'theme-metal' => 'Main window, Solid Metal', 'theme-bitterchoco' => 'Main window, Bitter Choco', 'theme-strawberrychoco' => 'Main window, Strawberry Choco',
   'theme-chinared' => 'Main window, China Red',
-  'android-theme-light' => 'Main window, Light theme', 'android-theme-dark' => 'Main window, Dark theme', 'android-theme-aqua' => 'Main window, Aqua theme',
-  'android-theme-metal' => 'Main window, Metal theme', 'android-theme-pink' => 'Main window, Pink theme', 'android-theme-chic' => 'Main window, Chic theme',
-  'android-theme-classic' => 'Main window, Classic theme',
+  'android-theme-light' => 'Main window, Light Mode', 'android-theme-dark' => 'Main window, Dark Mode', 'android-theme-aqua' => 'Main window, Aqua Blue',
+  'android-theme-metal' => 'Main window, Solid Metal', 'android-theme-bitter' => 'Main window, Bitter Choco', 'android-theme-strawberry' => 'Main window, Strawberry Choco',
+  'android-theme-china' => 'Main window, China Red',
 );
 
 sub head {
