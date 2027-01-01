@@ -50,6 +50,29 @@
   <h1>Release notes</h1>
   <p class="lead">What changed in JPEmu Renamer, newest version first. The latest version is available from Download on the home page.</p>
 
+  <section class="ver" id="v2-2-3">
+    <h2>2.2.3 <small>2027.01.01</small></h2>
+    <p class="sum">The logo moves, and a number of display and data problems are fixed.</p>
+    <h3>UI CHANGES</h3>
+    <ul>
+      <li>The logo is now centered above the system list, and the Play / Rename buttons line up with the left edge of the game list.</li>
+      <li>You are now told when the file you chose is not a DAT file.</li>
+    </ul>
+    <h3>BUG FIXES</h3>
+    <ul>
+      <li>Extracting a damaged ZIP in bulk is no longer treated as a success (the original could be moved to the Recycle Bin), and a failed compression no longer leaves an unfinished file behind.</li>
+      <li>Changing the settings of the same game in both the play window and the main window no longer loses the earlier change.</li>
+      <li>ROMs whose names are swapped with each other can now be fixed by renaming. If a step fails, all of them go back to their original names.</li>
+      <li>The right panel and the Play button are no longer cut off in a narrow window or at a large display scale. The display is made smaller automatically when it does not fit.</li>
+      <li>Buttons, table headers and the status column are no longer cut off in a narrow window, and game titles stay readable.</li>
+      <li>Columns of the rename table no longer get stuck at a tiny width, and sorting by size now follows the actual size.</li>
+      <li>Returning from full screen no longer undoes a maximized window and pushes it off the screen.</li>
+      <li>Settings and other windows opened on a second monitor no longer move to the first one.</li>
+      <li>Double-clicking the scroll bar or an empty part of the list no longer starts a game.</li>
+      <li>The in-game menu now always shows the current save slot, and the slot number stays in range after you reduce the number of slots.</li>
+    </ul>
+  </section>
+
   <section class="ver" id="v2-2-2">
     <h2>2.2.2 <small>2027.01.01</small></h2>
     <p class="sum">Fixes for display problems around the themes.</p>
